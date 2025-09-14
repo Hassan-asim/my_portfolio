@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Sufi Hassan Asim - AI Engineer Portfolio</title>
+    <description>AI Engineer and Machine Learning Specialist portfolio showcasing innovative AI solutions and projects</description>
+    <link>https://sufihassanasim.com</link>
+    <language>en-us</language>
+    <lastBuildDate>2025-04-05T00:00:00+00:00</lastBuildDate>
+    <atom:link href="https://sufihassanasim.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://sufihassanasim.com/avatars/sufi-headshot.jpg</url>
+      <title>Sufi Hassan Asim - AI Engineer Portfolio</title>
+      <link>https://sufihassanasim.com</link>
+    </image>
+    
+    <item>
+      <title>PIXIE – The AI-Powered Assistant Robot Wins 1st Place</title>
+      <description>A voice-controlled robotic system integrated with facial recognition, YOLO object detection, and NLP for human-like interaction. Winner of COMSATS Career Expo 2025.</description>
+      <link>https://sufihassanasim.com/project/pixie-ai-robot</link>
+      <guid>https://sufihassanasim.com/project/pixie-ai-robot</guid>
+      <pubDate>2025-03-15T00:00:00+00:00</pubDate>
+      <category>AI</category>
+      <category>Robotics</category>
+      <category>Award</category>
+    </item>
+    
+    <item>
+      <title>Virtual Dentist Analyzer - AI Healthcare Solution</title>
+      <description>AI-powered dental analysis system using computer vision for automated dental health assessment and diagnosis.</description>
+      <link>https://sufihassanasim.com/project/virtual-dentist-analyzer</link>
+      <guid>https://sufihassanasim.com/project/virtual-dentist-analyzer</guid>
+      <pubDate>2025-02-20T00:00:00+00:00</pubDate>
+      <category>AI</category>
+      <category>Healthcare</category>
+      <category>Computer Vision</category>
+    </item>
+    
+    <item>
+      <title>Life Aid Chatbot - Mental Health Support</title>
+      <description>Intelligent chatbot for mental health support using advanced natural language processing techniques and empathetic AI responses.</description>
+      <link>https://sufihassanasim.com/project/life-aid-chatbot</link>
+      <guid>https://sufihassanasim.com/project/life-aid-chatbot</guid>
+      <pubDate>2025-01-15T00:00:00+00:00</pubDate>
+      <category>AI</category>
+      <category>Healthcare</category>
+      <category>NLP</category>
+    </item>
+    
+    <item>
+      <title>Smart Real Estate Platform - AI Property Recommendations</title>
+      <description>AI-driven property recommendation system with machine learning algorithms for intelligent real estate matching.</description>
+      <link>https://sufihassanasim.com/project/smart-real-estate</link>
+      <guid>https://sufihassanasim.com/project/smart-real-estate</guid>
+      <pubDate>2024-12-10T00:00:00+00:00</pubDate>
+      <category>AI</category>
+      <category>Web Application</category>
+      <category>Machine Learning</category>
+    </item>
+    
+    <item>
+      <title>Portfolio Website Launch - Gamified AI Experience</title>
+      <description>Launch of innovative portfolio website featuring gamification, responsive design, and interactive AI project showcase.</description>
+      <link>https://sufihassanasim.com</link>
+      <guid>https://sufihassanasim.com</guid>
+      <pubDate>2025-04-05T00:00:00+00:00</pubDate>
+      <category>Portfolio</category>
+      <category>Web Development</category>
+      <category>AI</category>
+    </item>
+  </channel>
+</rss>

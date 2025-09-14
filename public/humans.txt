@@ -1,0 +1,59 @@
+# humanstxt.org/
+# The humans responsible & technology colophon
+
+# TEAM
+
+    Sufi Hassan Asim -- AI Engineer & Machine Learning Specialist -- hassanasim337@gmail.com
+    Website: https://sufihassanasim.com
+    Location: Islamabad, Pakistan
+
+# THANKS
+
+    COMSATS University Islamabad -- Education & Support
+    Firebase -- Backend Services
+    React Community -- Frontend Framework
+    Tailwind CSS -- Styling Framework
+    Framer Motion -- Animation Library
+    OpenAI -- AI Inspiration
+    GitHub -- Code Hosting
+
+# TECHNOLOGY COLOPHON
+
+    Frontend: React 18, Tailwind CSS, Framer Motion
+    Backend: Firebase (Firestore, Storage, Authentication, Hosting)
+    APIs: Gmail API, Firebase APIs
+    Build Tools: Vite, ESLint
+    Version Control: Git
+    Deployment: Firebase Hosting
+    Performance: Code splitting, lazy loading, PWA
+    Analytics: Firebase Analytics
+    Security: Firestore security rules, environment variables
+
+# SITE
+
+    Last update: 2025/04/05
+    Language: English
+    Doctype: HTML5
+    IDE: VS Code
+    Standards: W3C, Web Standards
+
+# CONTACT
+
+    Email: hassanasim337@gmail.com
+    Phone: +92 330 5241433
+    LinkedIn: https://linkedin.com/in/sufi-hassan-asim
+    GitHub: https://github.com/Hassan-asim
+    Location: Islamabad, Pakistan
+
+# SPECIAL THANKS
+
+    To the AI community for inspiration and collaboration
+    To COMSATS University for providing excellent education
+    To all the open source contributors who made this possible
+    To the visitors who take time to explore this portfolio
+
+# LICENSES
+
+    MIT License for open source components
+    All rights reserved for original content
+    Images and content © 2025 Sufi Hassan Asim

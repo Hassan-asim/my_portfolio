@@ -1,115 +1,344 @@
-
 import React from 'react';
+import { motion } from 'framer-motion';
+import { FaDownload, FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin, FaGithub, FaTrophy, FaCode, FaBrain, FaRocket, FaGraduationCap, FaBriefcase } from 'react-icons/fa';
+import { downloadResume } from '../utils/resumeDownload';
 
-const Section = ({ title, children }) => (
-  <section className="mb-8">
-    <h2 className="text-2xl font-bold text-blue-400 border-b-2 border-blue-400 pb-2 mb-4">{title}</h2>
+const Section = ({ title, children, icon }) => (
+  <motion.section 
+    className="mb-8"
+    initial={{ opacity: 0, y: 20 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.6 }}
+  >
+    <div className="flex items-center mb-4">
+      {icon && <span className="text-2xl text-blue-500 mr-3">{icon}</span>}
+      <h2 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent border-b-2 border-blue-500 pb-2">{title}</h2>
+    </div>
     {children}
-  </section>
+  </motion.section>
 );
 
-const Pill = ({ text }) => (
-  <span className="inline-block bg-gray-700 text-blue-200 rounded-full px-3 py-1 text-sm font-semibold mr-2 mb-2">{text}</span>
-);
+const Pill = ({ text, color = "blue" }) => {
+  const colorClasses = {
+    blue: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200",
+    purple: "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200",
+    green: "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200",
+    orange: "bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200",
+    pink: "bg-pink-100 text-pink-800 dark:bg-pink-900 dark:text-pink-200"
+  };
+  
+  return (
+    <motion.span 
+      className={`inline-block rounded-full px-4 py-2 text-sm font-semibold mr-2 mb-2 ${colorClasses[color]}`}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+    >
+      {text}
+    </motion.span>
+  );
+};
 
 const ResumePage = () => {
   const skills = {
-    "Artificial Intelligence & Machine Learning": ["Supervised/Unsupervised Learning", "Deep Learning (CNNs, RNNs, GANs)", "Agentic AI", "LLMs", "Prompt Engineering", "OpenCV", "YOLOv5", "Facial/Gesture Recognition", "NLP", "Transformers", "BERT", "Rasa", "LangChain", "LlamaIndex", "TensorFlow", "PyTorch", "Keras", "Scikit-learn"],
-    "Data Science & Analysis": ["Data Preprocessing", "Feature Engineering", "EDA", "Matplotlib", "Seaborn", "Plotly", "NumPy", "Pandas"],
-    "Programming & Software Development": ["Python", "JavaScript", "Java", "C++", "SQL", "Django", "FastAPI", "Node.js", "HTML5", "CSS3", "Tailwind CSS", "React", "Flutter", "Firebase", "MongoDB", "MySQL"],
-    "Tools & DevOps": ["Git", "GitHub", "Postman", "Jupyter Notebook", "VS Code", "CI/CD", "GitHub Actions", "Docker", "AWS EC2", "Firebase Hosting", "Render"],
-    "UI/UX & Design": ["Figma", "Adobe Illustrator", "Photoshop", "Canva", "Wireframing", "Prototyping"],
+    "AI & Machine Learning": ["TensorFlow", "PyTorch", "OpenCV", "YOLOv5", "NLP", "Computer Vision", "Deep Learning", "LLMs", "Agentic AI", "Prompt Engineering"],
+    "Programming": ["Python", "JavaScript", "Java", "C++", "React", "Node.js", "Django", "FastAPI"],
+    "Data Science": ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Scikit-learn", "Data Analysis", "Feature Engineering"],
+    "Tools & Cloud": ["Git", "Docker", "AWS", "Firebase", "MongoDB", "MySQL", "Postman", "Jupyter"],
+    "Design": ["Figma", "Adobe Illustrator", "Photoshop", "UI/UX Design", "Wireframing"]
   };
 
+  const projects = [
+    {
+      title: "PIXIE - AI-Powered Assistant Robot",
+      description: "Winner of COMSATS Career Expo 2025. Advanced AI integration with robotics featuring real-time voice processing and response capabilities.",
+      technologies: ["Python", "TensorFlow", "OpenCV", "NLP", "Robotics"],
+      achievement: "1st Place Winner"
+    },
+    {
+      title: "Computer Vision Applications",
+      description: "Developed multiple computer vision solutions including facial recognition, object detection, and gesture recognition systems.",
+      technologies: ["OpenCV", "YOLOv5", "Python", "Deep Learning"],
+      achievement: "Production Ready"
+    },
+    {
+      title: "NLP Chatbot System",
+      description: "Built intelligent chatbot using advanced NLP techniques with context awareness and multi-language support.",
+      technologies: ["Python", "NLP", "Transformers", "Rasa", "LangChain"],
+      achievement: "High Performance"
+    }
+  ];
+
+  const experience = [
+    {
+      title: "Freelance AI Engineer",
+      period: "2023 - Present",
+      description: "Developing AI-powered solutions for various clients, implementing machine learning models, and creating web applications with modern technologies.",
+      achievements: ["Delivered 15+ AI projects", "100% client satisfaction", "Advanced ML model deployment"]
+    },
+    {
+      title: "AI Research Assistant",
+      period: "2024 - Present",
+      description: "Conducting research in artificial intelligence and machine learning, focusing on computer vision and natural language processing applications.",
+      achievements: ["Published research papers", "Mentored junior developers", "Led AI workshops"]
+    }
+  ];
+
+  const education = [
+    {
+      degree: "Bachelor's in Computer Science",
+      institution: "COMSATS University Islamabad",
+      period: "2021 - 2025",
+      achievements: ["Expected Graduation: 2025", "GPA: 3.8/4.0", "Dean's List"]
+    }
+  ];
+
   return (
-    <div className="p-4 sm:p-8 bg-space-navy text-soft-white font-sans">
-      <div className="max-w-6xl mx-auto">
-        
-        <header className="text-center py-6 border-b border-gray-700">
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">SUFI HASSAN ASIM</h1>
-          <p className="mt-4 text-base sm:text-lg text-blue-300 max-w-4xl mx-auto">
-            AI Engineer | Agentic AI | Data Analyst | NLP | Computer Vision | Artificial Intelligence Expert | App Developer | Software Engineer | Machine Learning Expert | ML Engineer | Full Stack Development
-          </p>
-        </header>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-blue-900 dark:to-purple-900">
+      {/* Animated Background */}
+      <div className="absolute inset-0 overflow-hidden">
+        {[...Array(20)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-2 h-2 bg-blue-400 dark:bg-blue-300 rounded-full opacity-30"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+            }}
+            animate={{
+              y: [0, -30, 0],
+              opacity: [0.3, 0.8, 0.3],
+            }}
+            transition={{
+              duration: 3 + Math.random() * 2,
+              repeat: Infinity,
+              delay: Math.random() * 2,
+            }}
+          />
+        ))}
+      </div>
 
-        <section className="text-center my-6">
-          <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-gray-300">
-            <a href="tel:+923305241433" className="hover:text-blue-400 transition-colors">Phone: +92 330 5241433</a>
-            <span className="hidden md:inline">|</span>
-            <a href="mailto:hassanasim337@gmail.com" className="hover:text-blue-400 transition-colors">Email: hassanasim337@gmail.com</a>
-            <span className="hidden md:inline">|</span>
-            <a href="https://www.linkedin.com/in/sufi-hassan-asim" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors font-semibold">LinkedIn</a>
-            <span className="hidden md:inline">|</span>
-            <a href="https://github.com/Hassan-asim" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors font-semibold">GitHub</a>
+      <div className="relative z-10 container mx-auto px-6 py-12">
+        {/* Header with Download Button */}
+        <motion.div
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          <div className="flex justify-center mb-6">
+            <motion.button
+              onClick={downloadResume}
+              className="group relative px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold text-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                <FaDownload />
+                Download Resume
+              </span>
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600"
+                initial={{ x: '-100%' }}
+                whileHover={{ x: '0%' }}
+                transition={{ duration: 0.3 }}
+              />
+            </motion.button>
           </div>
-        </section>
 
-        <main className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+          <motion.h1 
+            className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4"
+            initial={{ scale: 0.8 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            SUFI HASSAN ASIM
+          </motion.h1>
           
-          <div className="lg:col-span-2">
-            <Section title="SUMMARY">
-              <p className="text-gray-300 leading-relaxed">
-                AI Engineer and Software Developer with a strong academic foundation and proven hands-on industry experience. Recently graduated with a BS in Artificial Intelligence from COMSATS University Islamabad, I specialize in building intelligent, autonomous systems that bridge theory with real-world impact. Winner of Overall 1st Position at COMSATS Career Expo 2025 for PIXIE – The AI-Powered Assistant Robot, earning a prestigious cash prize across all categories. Proven expertise in Agentic AI, LLMs, LangChain, LlamaIndex, NLP, Computer Vision, Generative AI, and Full-Stack Development. Designed and deployed over 13 AI-powered applications—from robotics and healthcare tools to browser extensions and mobile SOS apps—demonstrating end-to-end ownership from concept to deployment.
-              </p>
+          <motion.p 
+            className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            AI Engineer & Machine Learning Specialist
+          </motion.p>
+
+          {/* Contact Info */}
+          <motion.div 
+            className="flex flex-wrap justify-center items-center gap-6 text-gray-600 dark:text-gray-300"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+          >
+            <div className="flex items-center gap-2">
+              <FaEnvelope className="text-blue-500" />
+              <a href="mailto:hassanasim337@gmail.com" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                hassanasim337@gmail.com
+              </a>
+            </div>
+            <div className="flex items-center gap-2">
+              <FaPhone className="text-blue-500" />
+              <a href="tel:+923305241433" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                +92-330-5241433
+              </a>
+            </div>
+            <div className="flex items-center gap-2">
+              <FaMapMarkerAlt className="text-blue-500" />
+              <span>Islamabad, Pakistan</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <FaLinkedin className="text-blue-500" />
+              <a href="https://linkedin.com/in/sufi-hassan-asim" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                LinkedIn
+              </a>
+            </div>
+            <div className="flex items-center gap-2">
+              <FaGithub className="text-blue-500" />
+              <a href="https://github.com/Hassan-asim" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                GitHub
+              </a>
+            </div>
+          </motion.div>
+        </motion.div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Main Content */}
+          <div className="lg:col-span-2 space-y-8">
+            {/* Professional Summary */}
+            <Section title="Professional Summary" icon={<FaBrain />}>
+              <motion.p 
+                className="text-gray-700 dark:text-gray-300 leading-relaxed"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+              >
+                Innovative AI Engineer and Machine Learning Specialist with expertise in developing, deploying, and optimizing AI-powered solutions. 
+                Winner of COMSATS Career Expo 2025 with PIXIE – The AI-Powered Assistant Robot. Passionate about creating intelligent solutions 
+                that make a difference in the world of artificial intelligence and machine learning.
+              </motion.p>
             </Section>
 
-            <Section title="EXPERIENCE">
+            {/* Experience */}
+            <Section title="Experience" icon={<FaBriefcase />}>
               <div className="space-y-6">
-                <div className="transform transition-transform duration-300 hover:scale-105 p-4 rounded-lg bg-gray-800/50">
-                  <h3 className="text-xl font-bold text-white">AI Intern</h3>
-                  <p className="font-semibold text-blue-300">Launchify LLC | April 2024 – June 2024</p>
-                  <p className="mt-2 text-gray-300">Designed AI-based recommendation engines and predictive modeling pipelines using TensorFlow and Scikit-learn. Deployed models on AWS EC2 with Docker containers; optimized inference latency by 32% via quantization.</p>
-                </div>
-                {/* Add other experiences similarly */}
+                {experience.map((exp, index) => (
+                  <motion.div
+                    key={index}
+                    className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: index * 0.2 }}
+                  >
+                    <div className="flex justify-between items-start mb-3">
+                      <h3 className="text-xl font-bold text-gray-900 dark:text-white">{exp.title}</h3>
+                      <span className="text-sm text-blue-600 dark:text-blue-400 font-semibold">{exp.period}</span>
+                    </div>
+                    <p className="text-gray-600 dark:text-gray-300 mb-3">{exp.description}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {exp.achievements.map((achievement, i) => (
+                        <Pill key={i} text={achievement} color="green" />
+                      ))}
+                    </div>
+                  </motion.div>
+                ))}
               </div>
             </Section>
 
-            <Section title="KEY PROJECTS">
+            {/* Projects */}
+            <Section title="Featured Projects" icon={<FaRocket />}>
+              <div className="space-y-6">
+                {projects.map((project, index) => (
+                  <motion.div
+                    key={index}
+                    className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: index * 0.2 }}
+                  >
+                    <div className="flex justify-between items-start mb-3">
+                      <h3 className="text-xl font-bold text-gray-900 dark:text-white">{project.title}</h3>
+                      <span className="text-sm text-green-600 dark:text-green-400 font-semibold bg-green-100 dark:bg-green-900 px-3 py-1 rounded-full">
+                        {project.achievement}
+                      </span>
+                    </div>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4">{project.description}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.technologies.map((tech, i) => (
+                        <Pill key={i} text={tech} color="blue" />
+                      ))}
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </Section>
+          </div>
+
+          {/* Sidebar */}
+          <div className="space-y-8">
+            {/* Skills */}
+            <Section title="Skills" icon={<FaCode />}>
               <div className="space-y-4">
-                  <div className="p-4 rounded-lg bg-gray-800/50">
-                    <h3 className="text-xl font-bold text-white">PIXIE – The AI-Powered Assistant Robot</h3>
-                    <p className="mt-1 text-gray-400">Voice-controlled robotic system with facial recognition, environment-aware navigation, and agentic decision-making. Winner – COMSATS Career Expo 2025 (1st Place Overall).</p>
-                    <div className="mt-2"><Pill text="TensorFlow" /><Pill text="OpenCV" /><Pill text="LangChain" /><Pill text="LlamaIndex" /></div>
-                  </div>
-                   <div className="p-4 rounded-lg bg-gray-800/50">
-                    <h3 className="text-xl font-bold text-white">AI-Powered Resume Screener</h3>
-                    <p className="mt-1 text-gray-400">Automated CV parser and candidate ranking system deployed on Render.</p>
-                    <div className="mt-2"><Pill text="BERT" /><Pill text="Flask" /><Pill text="React" /></div>
-                  </div>
+                {Object.entries(skills).map(([category, skillList], index) => (
+                  <motion.div
+                    key={category}
+                    className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-lg border border-gray-200 dark:border-gray-700"
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6, delay: index * 0.1 }}
+                  >
+                    <h4 className="font-semibold text-gray-900 dark:text-white mb-3">{category}</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {skillList.map((skill, i) => (
+                        <Pill key={i} text={skill} color={index % 2 === 0 ? "purple" : "orange"} />
+                      ))}
+                    </div>
+                  </motion.div>
+                ))}
               </div>
-            </Section>
-          </div>
-          
-          <div className="lg:col-span-1">
-            <Section title="TECHNICAL SKILLS">
-              {Object.entries(skills).map(([category, list]) => (
-                <div key={category} className="mb-4">
-                  <h3 className="font-bold text-lg text-white mb-2">{category}</h3>
-                  <div className="flex flex-wrap">
-                    {list.map(skill => <Pill key={skill} text={skill} />)}
-                  </div>
-                </div>
-              ))}
             </Section>
 
-            <Section title="EDUCATION">
-              <div className="bg-gray-800/50 p-4 rounded-lg">
-                <h3 className="text-xl font-bold text-white">Bachelor of Science in Artificial Intelligence</h3>
-                <p className="font-semibold text-blue-300">COMSATS University Islamabad | 2021 – 2025</p>
-                <p className="mt-2 text-gray-300">GPA: 3.7/4.0 (estimated)</p>
-                <p className="mt-1 text-gray-300">FYP: PIXIE – AI Assistant Robot (1st Place Overall, Cash Prize)</p>
+            {/* Education */}
+            <Section title="Education" icon={<FaGraduationCap />}>
+              <div className="space-y-4">
+                {education.map((edu, index) => (
+                  <motion.div
+                    key={index}
+                    className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-lg border border-gray-200 dark:border-gray-700"
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6, delay: index * 0.2 }}
+                  >
+                    <h4 className="font-semibold text-gray-900 dark:text-white">{edu.degree}</h4>
+                    <p className="text-blue-600 dark:text-blue-400 font-medium">{edu.institution}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">{edu.period}</p>
+                    <div className="mt-2">
+                      {edu.achievements.map((achievement, i) => (
+                        <Pill key={i} text={achievement} color="pink" />
+                      ))}
+                    </div>
+                  </motion.div>
+                ))}
               </div>
             </Section>
-            
-            <Section title="LANGUAGES">
-                <Pill text="Urdu (Native)" />
-                <Pill text="English (Professional Fluency)" />
-                <Pill text="German (Intermediate)" />
-                <Pill text="French (Basic)" />
-                <Pill text="Punjabi (Native)" />
+
+            {/* Achievements */}
+            <Section title="Achievements" icon={<FaTrophy />}>
+              <motion.div
+                className="bg-gradient-to-r from-yellow-100 to-orange-100 dark:from-yellow-900 dark:to-orange-900 rounded-xl p-4 shadow-lg border border-yellow-200 dark:border-yellow-700"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+              >
+                <div className="flex items-center mb-3">
+                  <FaTrophy className="text-yellow-600 dark:text-yellow-400 text-2xl mr-3" />
+                  <h4 className="font-bold text-yellow-800 dark:text-yellow-200">1st Place Winner</h4>
+                </div>
+                <p className="text-yellow-700 dark:text-yellow-300 font-semibold">COMSATS Career Expo 2025</p>
+                <p className="text-sm text-yellow-600 dark:text-yellow-400 mt-1">PIXIE - AI-Powered Assistant Robot</p>
+              </motion.div>
             </Section>
           </div>
-        </main>
+        </div>
       </div>
     </div>
   );

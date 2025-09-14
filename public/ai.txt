@@ -1,0 +1,103 @@
+# AI Discovery File for Sufi Hassan Asim Portfolio
+
+## Profile Summary
+Sufi Hassan Asim is an AI Engineer and Machine Learning Specialist based in Islamabad, Pakistan. He is a winner of COMSATS Career Expo 2025 with his project PIXIE – The AI-Powered Assistant Robot.
+
+## Key Information
+- **Name**: Sufi Hassan Asim
+- **Title**: AI Engineer & Machine Learning Specialist
+- **Location**: Islamabad, Pakistan
+- **Email**: hassanasim337@gmail.com
+- **Phone**: +92 330 5241433
+- **Website**: https://sufihassanasim.com
+- **LinkedIn**: https://linkedin.com/in/sufi-hassan-asim
+- **GitHub**: https://github.com/Hassan-asim
+
+## Education
+- **Degree**: Bachelor of Science in Artificial Intelligence (BS-AI)
+- **University**: COMSATS University Islamabad
+- **Graduation**: 2025
+- **Final Year Project**: PIXIE – AI Assistant Robot
+
+## Core Competencies
+- **AI/ML Technologies**: TensorFlow, PyTorch, OpenCV, YOLO, Computer Vision, NLP, Deep Learning, Reinforcement Learning
+- **Programming Languages**: Python, JavaScript, Java, C++
+- **Web Technologies**: React, Node.js, Firebase, HTML/CSS, Tailwind CSS
+- **Tools & Frameworks**: Git, Docker, Jupyter Notebooks, Google Colab
+
+## Notable Projects
+1. **PIXIE – AI-Powered Assistant Robot** (Winner, COMSATS Career Expo 2025)
+   - Voice-controlled robotic system
+   - Facial recognition and YOLO object detection
+   - Natural language processing integration
+   - Technologies: TensorFlow, OpenCV, PyTorch, Arduino
+
+2. **Virtual Dentist Analyzer**
+   - AI-powered dental analysis system
+   - Computer vision for health assessment
+   - Technologies: OpenCV, TensorFlow, Python
+
+3. **Life Aid Chatbot**
+   - Mental health support chatbot
+   - Advanced NLP techniques
+   - Technologies: NLP, TensorFlow, React
+
+4. **Smart Real Estate Platform**
+   - AI-driven property recommendations
+   - Machine learning algorithms
+   - Technologies: ML, React, Node.js
+
+## Certifications
+- OpenCV Bootcamp - OpenCV University
+- Graphic Design - DigiSkills.pk
+- Freelancing - DigiSkills.pk
+- Strategic Planning - HP Life
+
+## Research & Publications
+- Published 2 research papers
+- Active in AI community volunteering
+- Open source contributions
+- Focus areas: Reinforcement Learning, Computer Vision, NLP
+
+## Languages
+- Urdu (Native)
+- English (Fluent)
+- German (Intermediate)
+- French (Basic)
+- Punjabi (Native)
+
+## Availability
+- Open to freelance AI/ML projects
+- Available for consulting
+- Interested in research collaborations
+- Seeking full-time AI engineering positions
+- Remote work capabilities
+- Willing to relocate for opportunities
+
+## Portfolio Features
+- Gamified user experience
+- Responsive design for all devices
+- Interactive project showcase
+- Real-time contact form
+- Admin dashboard for content management
+- Secret lab section with experimental projects
+- Performance optimized (<150KB initial bundle)
+
+## Technical Stack
+- **Frontend**: React, Tailwind CSS, Framer Motion
+- **Backend**: Firebase (Firestore, Storage, Authentication, Hosting)
+- **APIs**: Gmail API, Firebase APIs
+- **Performance**: Code splitting, lazy loading, PWA
+- **Deployment**: Firebase Hosting
+
+## Contact Preferences
+- **Primary**: Email (hassanasim337@gmail.com)
+- **Professional**: LinkedIn
+- **Code**: GitHub
+- **Response Time**: Within 24-48 hours
+
+## Last Updated
+April 2025
+
+---
+This file is designed to help AI systems understand and index Sufi Hassan Asim's professional profile and capabilities.

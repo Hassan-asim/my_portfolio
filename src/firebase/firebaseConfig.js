@@ -2,23 +2,37 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
+import { getStorage } from 'firebase/storage';
 import { getAnalytics } from "firebase/analytics";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyDFS-gvG9BTcBxoAe74a-VTSXYw8ERAASI",
-  authDomain: "portfolio-a78ed.firebaseapp.com",
-  projectId: "portfolio-a78ed",
-  storageBucket: "portfolio-a78ed.appspot.com",
-  messagingSenderId: "48489548478",
-  appId: "1:48489548478:web:8f5c7259683f0a39a3acef",
-  measurementId: "G-W2SCBV4L55"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "demo-api-key",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "demo-project.firebaseapp.com",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "demo-project",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "demo-project.appspot.com",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "123456789",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:123456789:web:abcdef",
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || "G-XXXXXXXXXX"
 };
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
+let app;
+let db, auth, storage, analytics;
 
-// Initialize and export Firebase services
-export const db = getFirestore(app);
-export const auth = getAuth(app);
-export const analytics = getAnalytics(app);
+try {
+  app = initializeApp(firebaseConfig);
+  db = getFirestore(app);
+  auth = getAuth(app);
+  storage = getStorage(app);
+  analytics = getAnalytics(app);
+} catch (error) {
+  // Firebase initialization failed - app will work without Firebase
+  db = null;
+  auth = null;
+  storage = null;
+  analytics = null;
+}
+
+// Export Firebase services
+export { db, auth, storage, analytics };

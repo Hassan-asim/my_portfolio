@@ -1,0 +1,27 @@
+Contact: mailto:hassanasim337@gmail.com
+Contact: https://sufihassanasim.com/contact
+Expires: 2026-04-05T00:00:00.000Z
+Encryption: https://sufihassanasim.com/pgp-key.txt
+Preferred-Languages: en, ur
+Canonical: https://sufihassanasim.com/.well-known/security.txt
+Policy: https://sufihassanasim.com/security-policy
+
+# Security Policy
+# If you discover a security vulnerability, please report it responsibly
+# through the contact methods above. We appreciate your help in keeping
+# our systems secure.
+
+# Scope
+# This security policy applies to:
+# - sufihassanasim.com and all subdomains
+# - Portfolio website and admin dashboard
+# - Contact form and email services
+# - Firebase backend services
+
+# Response Time
+# We aim to respond to security reports within 24-48 hours
+# and provide updates on the status of any fixes.
+
+# Recognition
+# We appreciate security researchers who follow responsible disclosure
+# and may recognize contributors (with permission) on our website.

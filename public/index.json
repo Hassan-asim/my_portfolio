@@ -1,0 +1,147 @@
+{
+  "name": "Sufi Hassan Asim",
+  "title": "AI Engineer & Machine Learning Specialist",
+  "description": "Innovative AI Engineer and Machine Learning Specialist with expertise in developing, deploying, and optimizing AI-powered solutions. Winner of COMSATS Career Expo 2025 with PIXIE – The AI-Powered Assistant Robot.",
+  "url": "https://sufihassanasim.com",
+  "image": "https://sufihassanasim.com/avatars/sufi-headshot.jpg",
+  "type": "Person",
+  "sameAs": [
+    "https://linkedin.com/in/sufi-hassan-asim",
+    "https://github.com/Hassan-asim"
+  ],
+  "contact": {
+    "email": "hassanasim337@gmail.com",
+    "phone": "+92 330 5241433",
+    "location": "Islamabad, Pakistan"
+  },
+  "education": {
+    "degree": "Bachelor of Science in Artificial Intelligence (BS-AI)",
+    "university": "COMSATS University Islamabad",
+    "graduationYear": "2025",
+    "finalYearProject": "PIXIE – AI Assistant Robot"
+  },
+  "skills": {
+    "ai_ml": [
+      "TensorFlow",
+      "PyTorch",
+      "OpenCV",
+      "YOLO",
+      "Computer Vision",
+      "Natural Language Processing",
+      "Deep Learning",
+      "Reinforcement Learning",
+      "Generative AI Models"
+    ],
+    "web_development": [
+      "React",
+      "Node.js",
+      "Firebase",
+      "JavaScript",
+      "Python",
+      "HTML/CSS",
+      "Tailwind CSS",
+      "Git"
+    ]
+  },
+  "certifications": [
+    "OpenCV Bootcamp - OpenCV University",
+    "Graphic Design - DigiSkills.pk",
+    "Freelancing - DigiSkills.pk",
+    "Strategic Planning - HP Life"
+  ],
+  "languages": [
+    "Urdu",
+    "English",
+    "German",
+    "French",
+    "Punjabi"
+  ],
+  "hobbies": [
+    "Robotics",
+    "Reinforcement Learning",
+    "Generative AI Models",
+    "Chess",
+    "Cooking",
+    "AI Community Volunteering",
+    "Traveling"
+  ],
+  "projects": [
+    {
+      "id": "pixie-ai-robot",
+      "title": "PIXIE – The AI-Powered Assistant Robot",
+      "subtitle": "1st Place Winner, COMSATS Career Expo 2025",
+      "description": "A voice-controlled robotic system integrated with facial recognition, YOLO object detection, and NLP for human-like interaction.",
+      "technologies": ["TensorFlow", "OpenCV", "PyTorch", "YOLO", "Arduino", "Voice Recognition"],
+      "category": "Robotics",
+      "status": "Completed",
+      "award": "1st Place Winner, COMSATS Career Expo 2025",
+      "github": "https://github.com/Hassan-asim",
+      "demo": "https://pixie-ai-robot.vercel.app"
+    },
+    {
+      "id": "virtual-dentist-analyzer",
+      "title": "Virtual Dentist Analyzer",
+      "description": "AI-powered dental analysis system using computer vision for automated dental health assessment.",
+      "technologies": ["OpenCV", "TensorFlow", "Computer Vision", "Python"],
+      "category": "Healthcare AI",
+      "status": "Completed"
+    },
+    {
+      "id": "life-aid-chatbot",
+      "title": "Life Aid Chatbot",
+      "description": "Intelligent chatbot for mental health support using advanced NLP techniques.",
+      "technologies": ["NLP", "TensorFlow", "React", "Node.js"],
+      "category": "Healthcare AI",
+      "status": "Completed"
+    },
+    {
+      "id": "smart-real-estate",
+      "title": "Smart Real Estate Platform",
+      "description": "AI-driven property recommendation system with machine learning algorithms.",
+      "technologies": ["Machine Learning", "React", "Node.js", "Python"],
+      "category": "Web Application",
+      "status": "Completed"
+    }
+  ],
+  "achievements": [
+    "1st Place Winner, COMSATS Career Expo 2025",
+    "Published 2 research papers",
+    "Open source contributions",
+    "AI community volunteering"
+  ],
+  "research": {
+    "papers": 2,
+    "focus_areas": [
+      "Reinforcement Learning",
+      "Computer Vision",
+      "Natural Language Processing"
+    ],
+    "contributions": "Open source AI projects and community volunteering"
+  },
+  "availability": {
+    "freelance": true,
+    "consulting": true,
+    "collaborations": true,
+    "full_time": true,
+    "remote": true,
+    "relocation": true
+  },
+  "portfolio_features": [
+    "Gamified user experience",
+    "Responsive design",
+    "Interactive project showcase",
+    "Real-time contact form",
+    "Admin dashboard",
+    "Secret lab section",
+    "Performance optimized"
+  ],
+  "technical_stack": {
+    "frontend": "React, Tailwind CSS, Framer Motion",
+    "backend": "Firebase, Firestore, Cloud Storage",
+    "deployment": "Firebase Hosting",
+    "apis": "Gmail API, Firebase APIs",
+    "performance": "Code splitting, lazy loading, PWA"
+  },
+  "last_updated": "2025-04-05",
+  "version": "1.2.0"
+}

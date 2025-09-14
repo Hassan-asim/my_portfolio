@@ -1,24 +1,6 @@
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyDFS-gvG9BTcBxoAe74a-VTSXYw8ERAASI",
-  authDomain: "portfolio-a78ed.firebaseapp.com",
-  projectId: "portfolio-a78ed",
-  storageBucket: "portfolio-a78ed.firebasestorage.app",
-  messagingSenderId: "48489548478",
-  appId: "1:48489548478:web:8f5c7259683f0a39a3acef",
-  measurementId: "G-W2SCBV4L55"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);import React, { useContext, useState } from 'react';
+import React, { useContext, useState, useEffect } from 'react';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { db } from '../firebase/firebaseConfig';
 
 const ThemeContext = React.createContext();
 
@@ -28,6 +10,41 @@ export function useTheme() {
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState('dark');
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Load theme from localStorage first
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      setTheme(savedTheme);
+    } else {
+      // Check system preference
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setTheme(prefersDark ? 'dark' : 'light');
+    }
+    setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    if (!loading) {
+      // Save to localStorage
+      localStorage.setItem('theme', theme);
+      
+      // Update Firestore settings
+      updateFirestoreTheme();
+    }
+  }, [theme, loading]);
+
+  const updateFirestoreTheme = async () => {
+    if (!db) return;
+    
+    try {
+      const settingsRef = doc(db, 'settings', 'global');
+      await setDoc(settingsRef, { theme }, { merge: true });
+    } catch (error) {
+      // Silently handle Firestore errors
+    }
+  };
 
   const toggleTheme = () => {
     setTheme(prevTheme => (prevTheme === 'light' ? 'dark' : 'light'));
@@ -35,7 +52,8 @@ export function ThemeProvider({ children }) {
 
   const value = {
     theme,
-    toggleTheme
+    toggleTheme,
+    loading
   };
 
   return (

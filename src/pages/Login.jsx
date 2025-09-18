@@ -194,21 +194,6 @@ const Login = () => {
           </motion.div>
         </div>
 
-        {/* Demo Credentials */}
-        <motion.div
-          className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/30 rounded-xl border border-blue-200 dark:border-blue-800"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 1.2 }}
-        >
-          <h3 className="text-sm font-semibold text-blue-800 dark:text-blue-200 mb-2">
-            Demo Credentials:
-          </h3>
-          <div className="text-sm text-blue-700 dark:text-blue-300 space-y-1">
-            <p><strong>Email:</strong> hassanasim337@gmail.com</p>
-            <p><strong>Password:</strong> account0.</p>
-          </div>
-        </motion.div>
       </motion.div>
     </div>
   );

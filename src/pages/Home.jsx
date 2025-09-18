@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useTheme } from '../contexts/ThemeContext';
 import { useGamification } from '../contexts/GamificationContext';
-import ThemeToggle from '../components/ThemeToggle';
+import Squares from '../components/Squares';
+import TypingAnimation from '../components/TypingAnimation';
+import { ScrollVelocity } from '../components/ScrollVelocity';
 import { downloadResume } from '../utils/resumeDownload';
 import { FaGithub, FaLinkedin, FaEnvelope, FaDownload, FaCode, FaRocket, FaBrain, FaPalette } from 'react-icons/fa';
 
@@ -33,146 +35,109 @@ const Home = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-blue-900 dark:to-purple-900 overflow-hidden relative">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        {/* Floating Particles */}
-        {[...Array(50)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-blue-400 dark:bg-blue-300 rounded-full opacity-30"
+    <div className="min-h-screen overflow-hidden relative bg-white dark:bg-gray-900">
+      {/* Squares Background - Full Coverage */}
+      <div 
+        className="fixed inset-0 z-0" 
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              y: [0, -30, 0],
-              opacity: [0.3, 0.8, 0.3],
-            }}
-            transition={{
-              duration: 3 + Math.random() * 2,
-              repeat: Infinity,
-              delay: Math.random() * 2,
-            }}
-          />
-        ))}
-        
-        {/* Gradient Orbs */}
-        <motion.div
-          className="absolute w-96 h-96 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full opacity-20 blur-3xl"
-          style={{ left: '10%', top: '10%' }}
-          animate={{
-            x: [0, 50, 0],
-            y: [0, -30, 0],
-            scale: [1, 1.1, 1],
-          }}
-          transition={{ duration: 8, repeat: Infinity }}
-        />
-        <motion.div
-          className="absolute w-80 h-80 bg-gradient-to-r from-pink-400 to-orange-400 rounded-full opacity-20 blur-3xl"
-          style={{ right: '10%', bottom: '10%' }}
-          animate={{
-            x: [0, -40, 0],
-            y: [0, 40, 0],
-            scale: [1, 0.9, 1],
-          }}
-          transition={{ duration: 6, repeat: Infinity }}
+          width: '100vw', 
+          height: '100vh',
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          overflow: 'hidden'
+        }}
+      >
+        <Squares 
+          speed={0.5} 
+          squareSize={25}
+          direction='diagonal' // up, down, left, right, diagonal
+          borderColor='#666'
+          hoverFillColor='#222'
         />
       </div>
 
-      {/* Theme Toggle */}
-      <div className="absolute top-6 right-6 z-50">
-        <ThemeToggle />
-      </div>
 
-      {/* Main Content */}
+
+      {/* Main Content - Desktop */}
+      <div className="hidden lg:block absolute inset-0">
       <motion.div
-        className="relative z-10 container mx-auto px-6 py-20"
+          className="relative z-20 container mx-auto px-6 py-20"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
       >
-        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-screen">
-          {/* Left Side - Text Content */}
+        <div className="relative min-h-screen">
+          {/* Text Content - Full Width */}
           <motion.div
-            className="space-y-8"
+            className="space-y-8 max-w-4xl"
             initial={{ x: -100, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             {/* Greeting */}
             <motion.div
-              className="space-y-4"
+              className="space-y-4 relative"
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
+              
               <motion.h2
-                className="text-2xl md:text-3xl font-medium text-gray-600 dark:text-gray-300"
-                animate={{ opacity: [0.7, 1, 0.7] }}
-                transition={{ duration: 2, repeat: Infinity }}
+                className="text-2xl md:text-3xl font-medium text-gray-800 dark:text-white relative z-10"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
               >
-                Hello, I'm
+                <TypingAnimation 
+                  text="Hello, I'm" 
+                  speed={50}
+                  className="text-gray-800 dark:text-white drop-shadow-lg"
+                />
               </motion.h2>
               <motion.h1
-                className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent"
-                initial={{ scale: 0.8 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
+                className="text-5xl md:text-7xl font-bold text-gray-800 dark:text-white relative z-10 drop-shadow-2xl"
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.8, delay: 1.2 }}
               >
-                Sufi Hassan Asim
+                <TypingAnimation 
+                  text="Sufi Hassan Asim" 
+                  speed={30}
+                  className="text-gray-800 dark:text-white drop-shadow-2xl"
+                />
               </motion.h1>
               <motion.div
-                className="text-2xl md:text-3xl font-semibold text-gray-700 dark:text-gray-200"
+                className="text-2xl md:text-3xl font-semibold text-cyan-600 dark:text-cyan-400 relative z-10"
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.8 }}
+                transition={{ duration: 0.6, delay: 2.5 }}
               >
-                AI Engineer & ML Specialist
+                <TypingAnimation 
+                  text="AI Engineer & ML Specialist" 
+                  speed={30}
+                  className="text-cyan-600 dark:text-cyan-400 drop-shadow-lg"
+                />
               </motion.div>
             </motion.div>
 
             {/* Description */}
-            <motion.p
-              className="text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-lg"
+            <motion.div
+              className="relative"
               initial={{ y: 30, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6, delay: 1 }}
+              transition={{ duration: 0.6, delay: 3.5 }}
             >
-              Winner of COMSATS Career Expo 2025 with PIXIE – The AI-Powered Assistant Robot. 
-              Passionate about creating intelligent solutions that make a difference.
-            </motion.p>
+              <p className="text-lg md:text-xl text-gray-700 dark:text-white leading-relaxed max-w-lg relative z-10 drop-shadow-lg">
+                <TypingAnimation 
+                  text="Winner of COMSATS Career Expo 2025 with PIXIE – The AI-Powered Assistant Robot. Passionate about creating intelligent solutions that make a difference." 
+                  speed={20}
+                  className="text-gray-700 dark:text-white drop-shadow-lg"
+                />
+              </p>
+            </motion.div>
 
-            {/* Floating Icons */}
-            <div className="relative">
-              {floatingElements.map((element, index) => {
-                const Icon = element.icon;
-                return (
-                  <motion.div
-                    key={index}
-                    className="absolute text-2xl text-blue-500 dark:text-blue-400"
-                    style={{
-                      left: `${element.x}%`,
-                      top: `${element.y}%`,
-                    }}
-                    initial={{ scale: 0, rotate: 0 }}
-                    animate={{ 
-                      scale: [0, 1, 1.2, 1],
-                      rotate: [0, 180, 360],
-                      y: [0, -10, 0]
-                    }}
-                    transition={{
-                      duration: 2,
-                      delay: element.delay,
-                      repeat: Infinity,
-                      repeatDelay: 3
-                    }}
-                  >
-                    <Icon />
-                  </motion.div>
-                );
-              })}
-            </div>
+
 
             {/* CTA Buttons */}
             <motion.div
@@ -183,29 +148,25 @@ const Home = () => {
             >
               <motion.button
                 onClick={downloadResume}
-                className="group relative px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold text-lg overflow-hidden"
+                className="group relative px-6 py-3 sm:px-8 sm:py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-semibold text-base sm:text-lg transition-all duration-300 border-2 border-blue-500 hover:border-blue-400 shadow-lg hover:shadow-xl"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <span className="relative z-10 flex items-center gap-2">
+                <span className="flex items-center gap-2">
                   <FaDownload />
-                  Download Resume
+                  <span className="hidden sm:inline">Download Resume</span>
+                  <span className="sm:hidden">Resume</span>
                 </span>
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600"
-                  initial={{ x: '-100%' }}
-                  whileHover={{ x: '0%' }}
-                  transition={{ duration: 0.3 }}
-                />
               </motion.button>
               
               <motion.a
                 href="/projects"
-                className="group px-8 py-4 border-2 border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 rounded-full font-semibold text-lg hover:bg-blue-600 hover:text-white dark:hover:bg-blue-400 dark:hover:text-gray-900 transition-all duration-300"
+                className="group px-6 py-3 sm:px-8 sm:py-4 border-2 border-gray-800 dark:border-white text-gray-800 dark:text-white rounded-full font-semibold text-base sm:text-lg hover:bg-gray-800 dark:hover:bg-white hover:text-white dark:hover:text-gray-900 transition-all duration-300 shadow-lg hover:shadow-xl"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                View My Work
+                <span className="hidden sm:inline">View My Work</span>
+                <span className="sm:hidden">Projects</span>
               </motion.a>
             </motion.div>
 
@@ -239,50 +200,66 @@ const Home = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right Side - Profile Image with 3D Effects */}
+          {/* Creative Profile Section - Center Right */}
           <motion.div
-            className="relative flex justify-center lg:justify-end"
+            className="fixed top-1/4 right-8 z-30 transform -translate-y-1/2"
             initial={{ x: 100, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             <div className="relative">
-              {/* 3D Container */}
+              {/* Floating Tech Elements */}
               <motion.div
-                className="relative w-80 h-80 lg:w-96 lg:h-96"
-                style={{ y }}
+                className="absolute -top-8 -right-8 w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full opacity-80 blur-sm"
                 animate={{
-                  rotateY: [0, 5, -5, 0],
-                  rotateX: [0, 2, -2, 0],
+                  rotate: [0, 360],
+                  scale: [1, 1.2, 1],
                 }}
                 transition={{
-                  duration: 6,
+                  duration: 8,
                   repeat: Infinity,
-                  ease: "easeInOut"
+                  ease: "linear"
                 }}
-              >
-                {/* Glow Effect */}
+              />
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 rounded-full blur-2xl opacity-30"
+                className="absolute -bottom-4 -left-4 w-12 h-12 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full opacity-80 blur-sm"
                   animate={{
-                    scale: [1, 1.1, 1],
-                    opacity: [0.3, 0.5, 0.3],
+                  rotate: [360, 0],
+                  scale: [1, 0.8, 1],
                   }}
                   transition={{
-                    duration: 3,
+                  duration: 6,
                     repeat: Infinity,
-                    ease: "easeInOut"
+                  ease: "linear"
                   }}
                 />
                 
-                {/* Profile Image Container */}
+              {/* Main Profile Container */}
                 <motion.div
-                  className="relative w-full h-full rounded-full overflow-hidden border-4 border-white dark:border-gray-800 shadow-2xl"
+                className="relative w-96 h-[32rem] bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl rounded-3xl border-2 border-gray-200 dark:border-gray-700 shadow-2xl overflow-hidden"
                   style={{
-                    transform: `perspective(1000px) rotateX(${mousePosition.y * 0.01}deg) rotateY(${mousePosition.x * 0.01}deg)`,
-                  }}
-                  whileHover={{ scale: 1.05 }}
+                  transform: `perspective(1000px) rotateX(${mousePosition.y * 0.005}deg) rotateY(${mousePosition.x * 0.005}deg)`,
+                  boxShadow: '0 25px 50px rgba(0, 0, 0, 0.15), 0 0 100px rgba(59, 130, 246, 0.1)'
+                }}
+                whileHover={{ 
+                  scale: 1.02,
+                  rotateY: 2,
+                  rotateX: 2,
+                  boxShadow: '0 35px 70px rgba(0, 0, 0, 0.2), 0 0 120px rgba(59, 130, 246, 0.15)'
+                }}
                   transition={{ duration: 0.3 }}
+              >
+                {/* Tech Header Strip */}
+                <div className="h-2 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500"></div>
+                
+                {/* Profile Content */}
+                <div className="p-8">
+                  {/* Profile Image with Tech Frame */}
+                  <div className="relative mb-6 flex justify-center">
+                    <motion.div 
+                      className="relative w-64 h-64 rounded-2xl overflow-hidden border-4 border-gray-800 dark:border-gray-200 shadow-xl"
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.2 }}
                 >
                   <img
                     src="/me.png"
@@ -293,41 +270,239 @@ const Home = () => {
                     }}
                   />
                   
-                  {/* Overlay Effects */}
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-t from-blue-600/20 to-transparent"
-                    animate={{
-                      opacity: [0.3, 0.6, 0.3],
-                    }}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      ease: "easeInOut"
-                    }}
-                  />
+                      {/* Tech Corner Elements */}
+                      <div className="absolute top-2 right-2 w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center">
+                        <div className="w-2 h-2 bg-white rounded-full"></div>
+                      </div>
+                      <div className="absolute bottom-2 left-2 w-4 h-4 bg-purple-400 rounded-full flex items-center justify-center">
+                        <div className="w-1 h-1 bg-white rounded-full"></div>
+                      </div>
                 </motion.div>
+                  </div>
+                  
+                  {/* Name and Title */}
+                  <div className="text-center mb-6">
+                    <motion.h3 
+                      className="text-2xl font-bold text-gray-800 dark:text-white mb-2"
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      SUFI HASSAN ASIM
+                    </motion.h3>
+                    <p className="text-lg text-cyan-600 dark:text-cyan-400 font-semibold">AI Engineer & ML Specialist</p>
+                  </div>
+                  
+                  {/* Tech Stats */}
+                  <div className="grid grid-cols-2 gap-4 mb-6">
+                    <div className="bg-gray-100 dark:bg-gray-700 p-3 rounded-xl text-center">
+                      <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">5+</div>
+                      <div className="text-xs text-gray-600 dark:text-gray-300">Years Exp</div>
+                    </div>
+                    <div className="bg-gray-100 dark:bg-gray-700 p-3 rounded-xl text-center">
+                      <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">50+</div>
+                      <div className="text-xs text-gray-600 dark:text-gray-300">Projects</div>
+                    </div>
+                  </div>
+                  
+                  {/* Tech Skills Pills */}
+                  <div className="flex flex-wrap gap-2 justify-center">
+                    {['AI/ML', 'Python', 'React', 'Node.js'].map((skill, index) => (
+                      <motion.span
+                        key={skill}
+                        className="px-3 py-1 bg-gradient-to-r from-cyan-100 to-blue-100 dark:from-cyan-900 dark:to-blue-900 text-cyan-700 dark:text-cyan-300 text-xs font-semibold rounded-full"
+                        whileHover={{ scale: 1.1 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        {skill}
+                      </motion.span>
+                    ))}
+                  </div>
+                </div>
+                
+                {/* Tech Footer */}
+                <div className="bg-gray-800 dark:bg-gray-900 p-4">
+                  <div className="flex justify-center space-x-4">
+                    <a
+                      href="https://github.com/Hassan-asim"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-2 bg-gray-700 hover:bg-gray-600 rounded-full transition-colors duration-300"
+                    >
+                      <FaGithub className="text-white text-xl" />
+                    </a>
+                    <a
+                      href="https://linkedin.com/in/sufi-hassan-asim"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-2 bg-gray-700 hover:bg-gray-600 rounded-full transition-colors duration-300"
+                    >
+                      <FaLinkedin className="text-white text-xl" />
+                    </a>
+                    <a
+                      href="mailto:hassanasim337@gmail.com"
+                      className="p-2 bg-gray-700 hover:bg-gray-600 rounded-full transition-colors duration-300"
+                    >
+                      <FaEnvelope className="text-white text-xl" />
+                    </a>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
 
-                {/* Floating Elements around image */}
-                {[...Array(6)].map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute w-4 h-4 bg-blue-400 dark:bg-blue-300 rounded-full"
-                    style={{
-                      left: `${20 + (i * 15)}%`,
-                      top: `${10 + (i % 3) * 30}%`,
-                    }}
-                    animate={{
-                      y: [0, -20, 0],
-                      opacity: [0.4, 0.8, 0.4],
-                      scale: [1, 1.2, 1],
-                    }}
-                    transition={{
-                      duration: 2 + i * 0.5,
-                      repeat: Infinity,
-                      delay: i * 0.3,
-                    }}
-                  />
-                ))}
+
+        {/* Scroll Indicator */}
+        <motion.div
+          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          <div className="w-6 h-10 border-2 border-gray-400 dark:border-gray-600 rounded-full flex justify-center">
+            <motion.div
+              className="w-1 h-3 bg-gray-400 dark:bg-gray-600 rounded-full mt-2"
+              animate={{ y: [0, 12, 0] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            />
+          </div>
+        </motion.div>
+        </motion.div>
+      </div>
+
+      {/* Mobile Content */}
+      <motion.div
+        className="lg:hidden relative z-20 container mx-auto px-6 py-20"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+      >
+        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-screen">
+          {/* Left Side - Text Content */}
+          <motion.div
+            className="space-y-8"
+            initial={{ x: -100, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            {/* Greeting */}
+            <motion.div
+              className="text-2xl md:text-3xl font-medium text-gray-600 dark:text-gray-300"
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              Hello, I'm
+            </motion.div>
+
+            {/* Name */}
+            <motion.h1
+              className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white leading-tight"
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            >
+              Sufi Hassan Asim
+            </motion.h1>
+
+            {/* Title */}
+            <motion.div
+              className="text-2xl md:text-4xl font-semibold text-cyan-600 dark:text-cyan-400"
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+            >
+              AI Engineer & Machine Learning Specialist
+            </motion.div>
+
+            {/* Description */}
+            <motion.p
+              className="text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-lg"
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 1 }}
+            >
+              Winner of COMSATS Career Expo 2025 with PIXIE – The AI-Powered Assistant Robot. 
+              Passionate about creating intelligent solutions that make a difference.
+            </motion.p>
+
+            {/* CTA Buttons */}
+            <motion.div
+              className="flex flex-wrap gap-4"
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 1.2 }}
+            >
+              <Link
+                to="/projects"
+                className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl hover:shadow-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center"
+              >
+                View My Work
+              </Link>
+              <button
+                onClick={downloadResume}
+                className="px-8 py-4 border-2 border-gray-800 dark:border-gray-300 text-gray-800 dark:text-gray-300 font-semibold rounded-xl hover:bg-gray-800 dark:hover:bg-gray-300 hover:text-white dark:hover:text-gray-800 transition-all duration-300 transform hover:scale-105 flex items-center space-x-2"
+              >
+                <FaDownload className="text-lg" />
+                <span>Download Resume</span>
+              </button>
+            </motion.div>
+
+            {/* Social Links */}
+            <motion.div
+              className="flex space-x-6"
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 1.4 }}
+            >
+              <a
+                href="https://github.com/Hassan-asim"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-2xl text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-300"
+              >
+                <FaGithub />
+              </a>
+              <a
+                href="https://linkedin.com/in/sufi-hassan-asim"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-2xl text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-300"
+              >
+                <FaLinkedin />
+              </a>
+              <a
+                href="mailto:hassanasim337@gmail.com"
+                className="text-2xl text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-300"
+              >
+                <FaEnvelope />
+              </a>
+            </motion.div>
+          </motion.div>
+
+          {/* Right Side - Image */}
+          <motion.div
+            className="relative flex justify-center lg:justify-end"
+            initial={{ x: 100, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            <div className="relative">
+              <motion.div
+                className="w-80 h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden shadow-2xl"
+                animate={{
+                  y: [0, -10, 0],
+                }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
+                <img
+                  src="/me.png"
+                  alt="Sufi Hassan Asim"
+                  className="w-full h-full object-cover"
+                />
               </motion.div>
 
               {/* Decorative Elements */}
@@ -361,7 +536,7 @@ const Home = () => {
 
         {/* Scroll Indicator */}
         <motion.div
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
         >

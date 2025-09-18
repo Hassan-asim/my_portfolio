@@ -9,7 +9,7 @@ export function useTheme() {
 }
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState('light');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -29,9 +29,6 @@ export function ThemeProvider({ children }) {
     if (!loading) {
       // Save to localStorage
       localStorage.setItem('theme', theme);
-      
-      // Update Firestore settings
-      updateFirestoreTheme();
     }
   }, [theme, loading]);
 

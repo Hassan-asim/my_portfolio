@@ -7,16 +7,13 @@ const AnimatedBorder = ({ children, className = '', variant = 'default' }) => {
   
   const variants = {
     default: {
-      background: 'linear-gradient(45deg, #60a5fa, #818cf8, #a78bfa, #60a5fa)',
-      backgroundSize: '400% 400%',
+      background: '#3b82f6',
     },
     subtle: {
-      background: 'linear-gradient(45deg, #3b82f6, #6366f1, #8b5cf6, #3b82f6)',
-      backgroundSize: '400% 400%',
+      background: '#6366f1',
     },
     accent: {
-      background: 'linear-gradient(45deg, #a78bfa, #60a5fa, #818cf8, #a78bfa)',
-      backgroundSize: '400% 400%',
+      background: '#8b5cf6',
     }
   };
 
@@ -29,17 +26,17 @@ const AnimatedBorder = ({ children, className = '', variant = 'default' }) => {
 
   return (
     <motion.div
-      className={`relative rounded-2xl ${className}`}
+      className={`relative rounded-2xl ${className} border-2`}
       style={{
         ...variants[variant],
         padding: `${strokeWidth}px`
       }}
-      animate={{
-        backgroundPosition: ['0% 50%', '100% 50%', '0% 50%']
+      whileHover={{
+        scale: 1.02,
+        boxShadow: '0 10px 25px rgba(59, 130, 246, 0.3)'
       }}
       transition={{
-        duration: animationDuration,
-        repeat: Infinity,
+        duration: 0.3,
         ease: 'easeInOut'
       }}
     >

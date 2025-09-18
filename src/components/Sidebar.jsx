@@ -4,9 +4,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaHome, FaProjectDiagram, FaUser, FaEnvelope, FaLock, FaFlask, FaFileAlt, FaBars, FaTimes, FaSun, FaMoon } from 'react-icons/fa';
 import { useTheme } from '../contexts/ThemeContext';
 import { useGamification } from '../contexts/GamificationContext';
+import { useSidebar } from '../contexts/SidebarContext';
 
 const Sidebar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const { isOpen, toggleSidebar, closeSidebar } = useSidebar();
   const [isMobile, setIsMobile] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const { isLabUnlocked, handleNameClick } = useGamification();
@@ -25,9 +26,9 @@ const Sidebar = () => {
 
   useEffect(() => {
     if (isMobile) {
-      setIsOpen(false);
+      closeSidebar();
     }
-  }, [location, isMobile]);
+  }, [location, isMobile, closeSidebar]);
 
   const navItems = [
     { to: '/', icon: FaHome, label: 'Home' },
@@ -43,58 +44,43 @@ const Sidebar = () => {
     if (isSecret && !isLabUnlocked) return null;
     
     return (
-      <motion.li
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.3 }}
-        whileHover={{ scale: 1.05 }}
-      >
+      <li>
         <NavLink 
           to={to} 
           className={({ isActive }) => 
             `group relative flex items-center p-4 my-2 rounded-xl transition-all duration-300 overflow-hidden ${
               isActive 
-                ? 'bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white shadow-lg shadow-blue-500/25' 
-                : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-blue-600 dark:hover:text-blue-400'
+                ? 'bg-gray-200 dark:bg-gray-800 text-gray-900 dark:text-white shadow-lg' 
+                : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-blue-600 dark:hover:text-blue-400'
             }`
           }
         >
           {({ isActive }) => (
             <>
-              <motion.div
-                className="relative z-10 flex items-center space-x-3"
-                whileHover={{ x: 5 }}
-              >
-                <Icon className={`text-xl ${isActive ? 'text-white' : 'text-gray-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400'}`} />
+              <div className="relative z-10 flex items-center space-x-3">
+                <Icon className={`text-xl ${isActive ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400'}`} />
                 <span className="font-medium">{label}</span>
-              </motion.div>
+              </div>
               
               {isActive && (
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 opacity-20"
-                  layoutId="activeBackground"
-                  transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                />
+                <div className="absolute inset-0 opacity-0" />
               )}
               
               {/* Hover effect */}
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100"
-                transition={{ duration: 0.3 }}
-              />
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </>
           )}
         </NavLink>
-      </motion.li>
+      </li>
     );
   };
 
   return (
     <>
-      {/* Mobile Menu Button */}
+      {/* Menu Button - Mobile & Desktop */}
       <motion.button
-        className="lg:hidden fixed top-6 left-6 z-50 p-3 bg-white dark:bg-gray-800 rounded-xl shadow-lg"
-        onClick={() => setIsOpen(!isOpen)}
+        className="fixed top-6 left-6 z-50 p-3 bg-white dark:bg-gray-800 rounded-xl shadow-lg"
+        onClick={toggleSidebar}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
@@ -125,30 +111,18 @@ const Sidebar = () => {
 
       {/* Sidebar */}
       <AnimatePresence>
-        {(isOpen || !isMobile) && (
+        {isOpen && (
           <motion.aside
-            className={`fixed lg:static inset-y-0 left-0 z-40 w-80 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-r border-gray-200 dark:border-gray-700 ${
-              isMobile ? 'lg:hidden' : ''
-            }`}
+            className="fixed inset-y-0 left-0 z-40 w-80 bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-r border-gray-200 dark:border-gray-700"
             initial={{ x: -320 }}
             animate={{ x: 0 }}
             exit={{ x: -320 }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
           >
             <div className="flex flex-col h-full">
-              {/* Header */}
-              <motion.div
-                className="p-6 border-b border-gray-200 dark:border-gray-700"
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-              >
-                <motion.div
-                  className="flex items-center space-x-3 cursor-pointer"
-                  onClick={handleNameClick}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
+              {/* Header with Collapse Button */}
+              <div className="p-6 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                <div className="flex items-center space-x-3 cursor-pointer" onClick={handleNameClick}>
                   <div className="w-12 h-12 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-full flex items-center justify-center">
                     <span className="text-white font-bold text-lg">SA</span>
                   </div>
@@ -156,37 +130,31 @@ const Sidebar = () => {
                     <h2 className="text-xl font-bold text-gray-900 dark:text-white">Sufi Hassan Asim</h2>
                     <p className="text-sm text-gray-500 dark:text-gray-400">AI Engineer</p>
                   </div>
-                </motion.div>
-              </motion.div>
+                </div>
+                
+                {/* Collapse Button */}
+                <button
+                  onClick={closeSidebar}
+                  className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors duration-200"
+                >
+                  <FaTimes className="text-gray-500 dark:text-gray-400" />
+                </button>
+              </div>
 
               {/* Navigation */}
               <nav className="flex-1 p-6">
                 <ul className="space-y-2">
-                  {navItems.map((item, index) => (
-                    <motion.div
-                      key={item.to}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.3, delay: index * 0.1 }}
-                    >
-                      <NavItem {...item} />
-                    </motion.div>
+                  {navItems.map((item) => (
+                    <NavItem key={item.to} {...item} />
                   ))}
                 </ul>
               </nav>
 
               {/* Theme Toggle */}
-              <motion.div
-                className="p-6 border-t border-gray-200 dark:border-gray-700"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-              >
-                <motion.button
+              <div className="p-6 border-t border-gray-200 dark:border-gray-700">
+                <button
                   onClick={toggleTheme}
                   className="w-full flex items-center justify-center space-x-3 p-4 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-300"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
                 >
                   {theme === 'dark' ? (
                     <FaSun className="text-xl text-yellow-500" />
@@ -196,22 +164,22 @@ const Sidebar = () => {
                   <span className="font-medium text-gray-700 dark:text-gray-300">
                     {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
                   </span>
-                </motion.button>
-              </motion.div>
+                </button>
+              </div>
             </div>
           </motion.aside>
         )}
       </AnimatePresence>
 
-      {/* Mobile Overlay */}
+      {/* Overlay */}
       <AnimatePresence>
-        {isOpen && isMobile && (
+        {isOpen && (
           <motion.div
             className="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setIsOpen(false)}
+            onClick={closeSidebar}
           />
         )}
       </AnimatePresence>

@@ -7,13 +7,13 @@ import { getAnalytics } from "firebase/analytics";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "demo-api-key",
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "demo-project.firebaseapp.com",
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "demo-project",
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "demo-project.appspot.com",
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "123456789",
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:123456789:web:abcdef",
-  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || "G-XXXXXXXXXX"
+  apiKey: "AIzaSyDFS-gvG9BTcBxoAe74a-VTSXYw8ERAASI",
+  authDomain: "portfolio-a78ed.firebaseapp.com",
+  projectId: "portfolio-a78ed",
+  storageBucket: "portfolio-a78ed.appspot.com",
+  messagingSenderId: "48489548478",
+  appId: "1:48489548478:web:8f5c7259683f0a39a3acef",
+  measurementId: "G-W2SCBV4L55"
 };
 
 // Initialize Firebase
@@ -25,9 +25,12 @@ try {
   db = getFirestore(app);
   auth = getAuth(app);
   storage = getStorage(app);
-  analytics = getAnalytics(app);
+  // Disable analytics to prevent measurement ID errors
+  // analytics = getAnalytics(app);
+  analytics = null;
 } catch (error) {
   // Firebase initialization failed - app will work without Firebase
+  console.warn('Firebase initialization failed, running in offline mode:', error.message);
   db = null;
   auth = null;
   storage = null;

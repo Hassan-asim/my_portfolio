@@ -81,11 +81,8 @@ const Lab = () => {
 
   const toggleSecretMode = () => {
     setSecretMode(!secretMode);
-    if (!secretMode) {
-      document.body.style.filter = 'invert(1) hue-rotate(180deg)';
-    } else {
-      document.body.style.filter = 'none';
-    }
+    // Remove the color inversion that affects the entire website
+    // The secret mode will be handled through CSS classes instead
   };
 
   const toggleAudio = () => {
@@ -104,7 +101,7 @@ const Lab = () => {
   };
 
   return (
-    <div className="min-h-screen p-4 md:p-8 relative overflow-hidden">
+    <div className="min-h-screen bg-white dark:bg-gray-900 p-4 md:p-8 relative overflow-hidden">
       {/* Secret Mode Toggle */}
       <motion.button
         onClick={toggleSecretMode}
@@ -131,29 +128,6 @@ const Lab = () => {
         <FaMusic className="text-xl" />
       </motion.button>
 
-      {/* Floating particles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(30)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-cyan rounded-full opacity-30"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              y: [0, -100, 0],
-              x: [0, Math.random() * 50 - 25, 0],
-              opacity: [0.3, 0.8, 0.3],
-            }}
-            transition={{
-              duration: 4 + Math.random() * 3,
-              repeat: Infinity,
-              delay: Math.random() * 2,
-            }}
-          />
-        ))}
-      </div>
 
       <motion.div
         className="max-w-7xl mx-auto relative z-10"
@@ -173,7 +147,7 @@ const Lab = () => {
           >
             <FaFlask className="text-8xl text-cyan" />
           </motion.div>
-          <h1 className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-cyan via-indigo to-violet bg-clip-text text-transparent">
+          <h1 className="text-6xl md:text-8xl font-bold mb-6 text-gray-800 dark:text-cyan-400">
             The Lab
           </h1>
           <p className="text-xl text-gray-400 dark:text-gray-600 max-w-3xl mx-auto">
@@ -202,7 +176,7 @@ const Lab = () => {
                       {project.icon}
                     </motion.div>
                     <div>
-                      <h3 className="text-2xl font-bold text-soft-white dark:text-dark-charcoal mb-2">
+                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
                         {project.title}
                       </h3>
                       <span className={`px-3 py-1 rounded-full text-sm font-semibold ${
@@ -244,7 +218,7 @@ const Lab = () => {
         <motion.div variants={itemVariants} className="mb-16">
           <AnimatedBorder>
             <div className="p-8">
-              <h2 className="text-3xl font-bold mb-6 text-soft-white dark:text-dark-charcoal flex items-center">
+              <h2 className="text-3xl font-bold mb-6 text-gray-900 dark:text-white flex items-center">
                 <FaRobot className="mr-4 text-cyan" />
                 Behind the Scenes
               </h2>
@@ -298,7 +272,7 @@ const Lab = () => {
         <motion.div variants={itemVariants}>
           <AnimatedBorder>
             <div className="p-8">
-              <h2 className="text-3xl font-bold mb-6 text-soft-white dark:text-dark-charcoal flex items-center">
+              <h2 className="text-3xl font-bold mb-6 text-gray-900 dark:text-white flex items-center">
                 <FaCode className="mr-4 text-cyan" />
                 Interactive Code
               </h2>

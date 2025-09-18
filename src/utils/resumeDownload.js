@@ -1,6 +1,29 @@
+import { doc, getDoc } from 'firebase/firestore';
+import { db } from '../firebase/firebaseConfig';
+
 // Resume download utility
-export const downloadResume = () => {
-  // Create a simple resume content (you can replace this with actual resume data)
+export const downloadResume = async () => {
+  try {
+    // Try to get PDF resume from Firestore
+    const resumeDoc = await getDoc(doc(db, 'settings', 'resume'));
+    
+    if (resumeDoc.exists() && resumeDoc.data().pdfUrl) {
+      // Download PDF resume
+      const pdfUrl = resumeDoc.data().pdfUrl;
+      const link = document.createElement('a');
+      link.href = pdfUrl;
+      link.download = 'Sufi_Hassan_Asim_Resume.pdf';
+      link.target = '_blank';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      return;
+    }
+  } catch (error) {
+    console.warn('Could not fetch PDF resume, falling back to text version:', error);
+  }
+
+  // Fallback to text resume if PDF is not available
   const resumeContent = `
 SUFI HASSAN ASIM
 AI Engineer & Machine Learning Specialist

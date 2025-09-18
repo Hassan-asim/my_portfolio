@@ -5,7 +5,7 @@ import { db } from '../firebase/firebaseConfig';
 import { useTheme } from '../contexts/ThemeContext';
 import AnimatedBorder from '../components/AnimatedBorder';
 import gmailService from '../services/gmailService';
-import { FaEnvelope, FaPhone, FaLinkedin, FaGithub, FaMapMarkerAlt, FaPaperPlane, FaCheck, FaTimes, FaUser, FaSubject, FaComment, FaSend, FaClock, FaShield, FaRocket, FaHeart, FaStar } from 'react-icons/fa';
+import { FaEnvelope, FaPhone, FaLinkedin, FaGithub, FaMapMarkerAlt, FaPaperPlane, FaCheck, FaTimes, FaUser, FaTag, FaComment, FaClock, FaRocket, FaHeart, FaStar } from 'react-icons/fa';
 import toast from 'react-hot-toast';
 
 const Contact = () => {
@@ -185,29 +185,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-blue-900 dark:to-purple-900">
-      {/* Animated Background */}
-      <div className="absolute inset-0 overflow-hidden">
-        {[...Array(25)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-2 h-2 bg-blue-400 dark:bg-blue-300 rounded-full opacity-30"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              y: [0, -30, 0],
-              opacity: [0.3, 0.8, 0.3],
-            }}
-            transition={{
-              duration: 3 + Math.random() * 2,
-              repeat: Infinity,
-              delay: Math.random() * 2,
-            }}
-          />
-        ))}
-      </div>
+    <div className="min-h-screen bg-white dark:bg-gray-900">
 
       <div className="relative z-10 container mx-auto px-6 py-12">
         {/* Header */}
@@ -217,7 +195,7 @@ const Contact = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
+          <h1 className="text-5xl md:text-7xl font-bold text-gray-800 dark:text-cyan-400 mb-4">
             Get In Touch
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
@@ -244,13 +222,15 @@ const Contact = () => {
                   href={method.link}
                   target={method.link.startsWith('http') ? '_blank' : undefined}
                   rel={method.link.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="group block p-6 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl shadow-lg hover:shadow-xl border border-gray-200/50 dark:border-gray-700/50 transition-all duration-300"
+                  className="group block p-6 bg-white dark:bg-gray-800 backdrop-blur-xl rounded-2xl shadow-2xl border-2 border-gray-300 dark:border-cyan-600 relative overflow-hidden hover:border-cyan-500 dark:hover:border-cyan-400 transition-all duration-300"
                   whileHover={{ scale: 1.02, y: -5 }}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                 >
-                  <div className="flex items-center space-x-4">
+                  {/* Neon border effect */}
+                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-400/40 via-blue-500/40 to-purple-500/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="relative z-10 flex items-center space-x-4">
                     <div className={`w-12 h-12 bg-gradient-to-r ${method.color} rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
                       <method.icon className="text-white text-xl" />
                     </div>
@@ -292,11 +272,14 @@ const Contact = () => {
 
           {/* Contact Form */}
           <motion.div
-            className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl shadow-xl border border-gray-200/50 dark:border-gray-700/50 p-8"
+            className="bg-white dark:bg-gray-800 backdrop-blur-xl rounded-2xl shadow-2xl border-2 border-gray-300 dark:border-cyan-600 relative overflow-hidden group hover:border-cyan-500 dark:hover:border-cyan-400 transition-all duration-300 p-8"
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
+            {/* Neon border effect */}
+            <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-400/40 via-blue-500/40 to-purple-500/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            <div className="relative z-10">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
                 Send Message
@@ -389,7 +372,7 @@ const Contact = () => {
                   {/* Subject Field */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                      <FaSubject className="inline w-4 h-4 mr-2" />
+                      <FaTag className="inline w-4 h-4 mr-2" />
                       Subject
                     </label>
                     <input
@@ -464,7 +447,7 @@ const Contact = () => {
                       </>
                     ) : (
                       <>
-                        <FaSend className="w-5 h-5 mr-2" />
+                        <FaPaperPlane className="w-5 h-5 mr-2" />
                         Send Message
                       </>
                     )}
@@ -522,6 +505,7 @@ const Contact = () => {
                 </motion.div>
               )}
             </AnimatePresence>
+            </div>
           </motion.div>
         </div>
       </div>

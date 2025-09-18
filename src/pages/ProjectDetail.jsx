@@ -97,7 +97,7 @@ const ProjectDetail = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
         >
           <div className="text-center mb-8">
-            <h1 className="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-cyan via-indigo to-violet bg-clip-text text-transparent">
+            <h1 className="text-4xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
               {project.title}
             </h1>
             {project.subtitle && (
@@ -147,8 +147,8 @@ const ProjectDetail = () => {
             {/* Description */}
             <AnimatedBorder>
               <div>
-                <h2 className="text-2xl font-bold mb-4 text-soft-white dark:text-dark-charcoal">About This Project</h2>
-                <p className="text-gray-300 dark:text-gray-700 leading-relaxed">
+                <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">About This Project</h2>
+                <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
                   {project.description}
                 </p>
               </div>
@@ -158,7 +158,7 @@ const ProjectDetail = () => {
             {project.techStack && project.techStack.length > 0 && (
               <AnimatedBorder>
                 <div>
-                  <h2 className="text-2xl font-bold mb-4 text-soft-white dark:text-dark-charcoal">Technologies Used</h2>
+                  <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Technologies Used</h2>
                   <div className="flex flex-wrap gap-3">
                     {project.techStack.map((tech, index) => (
                       <motion.span
@@ -180,7 +180,7 @@ const ProjectDetail = () => {
             {project.videoUrl && (
               <AnimatedBorder>
                 <div>
-                  <h2 className="text-2xl font-bold mb-4 text-soft-white dark:text-dark-charcoal">Demo Video</h2>
+                  <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Demo Video</h2>
                   <div className="relative aspect-video rounded-xl overflow-hidden">
                     <video
                       src={project.videoUrl}
@@ -198,7 +198,7 @@ const ProjectDetail = () => {
             {project.demoGifUrl && (
               <AnimatedBorder>
                 <div>
-                  <h2 className="text-2xl font-bold mb-4 text-soft-white dark:text-dark-charcoal">Project Demo</h2>
+                  <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Project Demo</h2>
                   <div className="relative rounded-xl overflow-hidden">
                     <img
                       src={project.demoGifUrl}
@@ -216,19 +216,19 @@ const ProjectDetail = () => {
             {/* Links */}
             <AnimatedBorder>
               <div>
-                <h3 className="text-xl font-bold mb-4 text-soft-white dark:text-dark-charcoal">Project Links</h3>
+                <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">Project Links</h3>
                 <div className="space-y-4">
                   {project.githubLink && (
                     <a
                       href={project.githubLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center p-4 bg-gray-700 dark:bg-gray-200 rounded-lg hover:bg-gray-600 dark:hover:bg-gray-300 transition-colors duration-300"
+                      className="flex items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-300"
                     >
                       <FaGithub className="text-2xl mr-4 text-cyan" />
                       <div>
-                        <p className="font-semibold text-soft-white dark:text-dark-charcoal">GitHub Repository</p>
-                        <p className="text-sm text-gray-400 dark:text-gray-600">View source code</p>
+                        <p className="font-semibold text-gray-900 dark:text-white">GitHub Repository</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">View source code</p>
                       </div>
                     </a>
                   )}
@@ -238,12 +238,12 @@ const ProjectDetail = () => {
                       href={project.deploymentLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center p-4 bg-gray-700 dark:bg-gray-200 rounded-lg hover:bg-gray-600 dark:hover:bg-gray-300 transition-colors duration-300"
+                      className="flex items-center p-4 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-300"
                     >
                       <FaExternalLinkAlt className="text-2xl mr-4 text-cyan" />
                       <div>
-                        <p className="font-semibold text-soft-white dark:text-dark-charcoal">Live Demo</p>
-                        <p className="text-sm text-gray-400 dark:text-gray-600">Try it out</p>
+                        <p className="font-semibold text-gray-900 dark:text-white">Live Demo</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400">Try it out</p>
                       </div>
                     </a>
                   )}
@@ -255,12 +255,12 @@ const ProjectDetail = () => {
             {project.tags && project.tags.length > 0 && (
               <AnimatedBorder>
                 <div>
-                  <h3 className="text-xl font-bold mb-4 text-soft-white dark:text-dark-charcoal">Tags</h3>
+                <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">Tags</h3>
                   <div className="flex flex-wrap gap-2">
                     {project.tags.map((tag, index) => (
                       <span
                         key={index}
-                        className="px-3 py-1 bg-gray-700 dark:bg-gray-200 text-gray-300 dark:text-gray-700 text-sm rounded-full"
+                        className="px-3 py-1 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm rounded-full"
                       >
                         {tag}
                       </span>
@@ -274,7 +274,7 @@ const ProjectDetail = () => {
             {project.awardBadgeUrl && (
               <AnimatedBorder>
                 <div className="text-center">
-                  <h3 className="text-xl font-bold mb-4 text-soft-white dark:text-dark-charcoal">Award</h3>
+                  <h3 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">Award</h3>
                   <img
                     src={project.awardBadgeUrl}
                     alt="Award badge"

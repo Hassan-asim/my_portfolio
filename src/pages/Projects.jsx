@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { collection, getDocs, query, orderBy } from 'firebase/firestore';
-import { db } from '../firebase/firebaseConfig';
 import { useTheme } from '../contexts/ThemeContext';
 import { useGamification } from '../contexts/GamificationContext';
 import AnimatedBorder from '../components/AnimatedBorder';
+import dataCacheService from '../services/dataCacheService';
 import { FaGithub, FaExternalLinkAlt, FaTrophy, FaCode, FaFilter, FaSearch, FaStar, FaEye, FaHeart, FaShare, FaCalendar, FaTag, FaRocket, FaBrain, FaPalette, FaMobile, FaDesktop } from 'react-icons/fa';
 
 const Projects = () => {
@@ -121,17 +120,15 @@ const Projects = () => {
   useEffect(() => {
     const getProjects = async () => {
       try {
-        if (db) {
-          const projectsCollectionRef = collection(db, 'projects');
-          const q = query(projectsCollectionRef, orderBy('order', 'asc'));
-          const data = await getDocs(q);
-          const projectsData = data.docs.map((doc) => ({ ...doc.data(), id: doc.id }));
-          setProjects(projectsData.length > 0 ? projectsData : sampleProjects);
-        } else {
-          setProjects(sampleProjects);
-        }
-        setTotalProjectsCount(sampleProjects.length);
+        // Try to get projects from cache first, then database
+        const projectsData = await dataCacheService.getData('projects', {
+          order: { field: 'order', direction: 'asc' }
+        });
+        
+        setProjects(projectsData.length > 0 ? projectsData : sampleProjects);
+        setTotalProjectsCount(projectsData.length > 0 ? projectsData.length : sampleProjects.length);
       } catch (error) {
+        console.error('Error loading projects:', error);
         setProjects(sampleProjects);
         setTotalProjectsCount(sampleProjects.length);
       } finally {
@@ -218,7 +215,7 @@ const Projects = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-blue-900 dark:to-purple-900 flex items-center justify-center">
+      <div className="min-h-screen bg-white dark:bg-gray-900 flex items-center justify-center">
         <motion.div
           className="text-center"
           initial={{ opacity: 0 }}
@@ -232,29 +229,7 @@ const Projects = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-blue-900 dark:to-purple-900">
-      {/* Animated Background */}
-      <div className="absolute inset-0 overflow-hidden">
-        {[...Array(30)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-2 h-2 bg-blue-400 dark:bg-blue-300 rounded-full opacity-30"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              y: [0, -30, 0],
-              opacity: [0.3, 0.8, 0.3],
-            }}
-            transition={{
-              duration: 3 + Math.random() * 2,
-              repeat: Infinity,
-              delay: Math.random() * 2,
-            }}
-          />
-        ))}
-      </div>
+    <div className="min-h-screen bg-white dark:bg-gray-900">
 
       <div className="relative z-10 container mx-auto px-6 py-12">
         {/* Header */}
@@ -264,7 +239,7 @@ const Projects = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
+          <h1 className="text-5xl md:text-7xl font-bold text-gray-800 dark:text-cyan-400 mb-4">
             My Projects
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
@@ -348,6 +323,7 @@ const Projects = () => {
           </div>
         </motion.div>
 
+
         {/* Projects Grid */}
         <motion.div
           className={`grid gap-8 ${
@@ -372,7 +348,10 @@ const Projects = () => {
                 className="group"
               >
                 <AnimatedBorder>
-                  <div className="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 group-hover:scale-105">
+                  <div className="bg-white dark:bg-gray-800 backdrop-blur-xl rounded-2xl overflow-hidden shadow-2xl border-2 border-gray-300 dark:border-cyan-600 relative group hover:border-cyan-500 dark:hover:border-cyan-400 transition-all duration-300 group-hover:scale-105">
+                    {/* Neon border effect */}
+                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-cyan-400/40 via-blue-500/40 to-purple-500/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="relative z-10">
                     {/* Project Image */}
                     <div className="relative h-48 overflow-hidden">
                       <img
@@ -475,6 +454,7 @@ const Projects = () => {
                           <span>{new Date(project.createdAt).toLocaleDateString()}</span>
                         </div>
                       </div>
+                    </div>
                     </div>
                   </div>
                 </AnimatedBorder>

@@ -16,7 +16,7 @@ const ThemeToggle = () => {
   return (
     <motion.button
       onClick={handleClick}
-      className="fixed bottom-4 right-4 md:bottom-6 md:right-6 w-14 h-14 rounded-full shadow-2xl z-50 flex items-center justify-center"
+      className="w-14 h-14 rounded-full shadow-2xl z-50 flex items-center justify-center"
       style={{
         background: theme === 'dark' 
           ? 'linear-gradient(135deg, #60a5fa, #818cf8, #a78bfa)'

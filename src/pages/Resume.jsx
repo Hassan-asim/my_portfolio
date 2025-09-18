@@ -11,8 +11,8 @@ const Section = ({ title, children, icon }) => (
     transition={{ duration: 0.6 }}
   >
     <div className="flex items-center mb-4">
-      {icon && <span className="text-2xl text-blue-500 mr-3">{icon}</span>}
-      <h2 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent border-b-2 border-blue-500 pb-2">{title}</h2>
+      {icon && <span className="text-2xl text-cyan-500 mr-3">{icon}</span>}
+      <h2 className="text-2xl font-bold text-cyan-600 dark:text-cyan-400 border-b-2 border-cyan-500 pb-2">{title}</h2>
     </div>
     {children}
   </motion.section>
@@ -93,7 +93,7 @@ const ResumePage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-blue-900 dark:to-purple-900">
+    <div className="min-h-screen bg-white dark:bg-gray-900">
       {/* Animated Background */}
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(20)].map((_, i) => (
@@ -146,7 +146,7 @@ const ResumePage = () => {
           </div>
 
           <motion.h1 
-            className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4"
+            className="text-5xl md:text-7xl font-bold text-gray-800 dark:text-cyan-400 mb-4"
             initial={{ scale: 0.8 }}
             animate={{ scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -224,11 +224,14 @@ const ResumePage = () => {
                 {experience.map((exp, index) => (
                   <motion.div
                     key={index}
-                    className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+                    className="bg-white dark:bg-gray-800 backdrop-blur-xl rounded-xl p-6 shadow-2xl border-2 border-gray-300 dark:border-cyan-600 relative overflow-hidden group hover:border-cyan-500 dark:hover:border-cyan-400 transition-all duration-300"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: index * 0.2 }}
                   >
+                    {/* Neon border effect */}
+                    <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-cyan-400/40 via-blue-500/40 to-purple-500/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="relative z-10">
                     <div className="flex justify-between items-start mb-3">
                       <h3 className="text-xl font-bold text-gray-900 dark:text-white">{exp.title}</h3>
                       <span className="text-sm text-blue-600 dark:text-blue-400 font-semibold">{exp.period}</span>
@@ -238,6 +241,7 @@ const ResumePage = () => {
                       {exp.achievements.map((achievement, i) => (
                         <Pill key={i} text={achievement} color="green" />
                       ))}
+                    </div>
                     </div>
                   </motion.div>
                 ))}
@@ -250,11 +254,14 @@ const ResumePage = () => {
                 {projects.map((project, index) => (
                   <motion.div
                     key={index}
-                    className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-200 dark:border-gray-700"
+                    className="bg-white dark:bg-gray-800 backdrop-blur-xl rounded-xl p-6 shadow-2xl border-2 border-gray-300 dark:border-cyan-600 relative overflow-hidden group hover:border-cyan-500 dark:hover:border-cyan-400 transition-all duration-300"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: index * 0.2 }}
                   >
+                    {/* Neon border effect */}
+                    <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-cyan-400/40 via-blue-500/40 to-purple-500/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="relative z-10">
                     <div className="flex justify-between items-start mb-3">
                       <h3 className="text-xl font-bold text-gray-900 dark:text-white">{project.title}</h3>
                       <span className="text-sm text-green-600 dark:text-green-400 font-semibold bg-green-100 dark:bg-green-900 px-3 py-1 rounded-full">
@@ -266,6 +273,7 @@ const ResumePage = () => {
                       {project.technologies.map((tech, i) => (
                         <Pill key={i} text={tech} color="blue" />
                       ))}
+                    </div>
                     </div>
                   </motion.div>
                 ))}
@@ -281,16 +289,20 @@ const ResumePage = () => {
                 {Object.entries(skills).map(([category, skillList], index) => (
                   <motion.div
                     key={category}
-                    className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-lg border border-gray-200 dark:border-gray-700"
+                    className="bg-white dark:bg-gray-800 backdrop-blur-xl rounded-xl p-4 shadow-2xl border-2 border-gray-300 dark:border-cyan-600 relative overflow-hidden group hover:border-cyan-500 dark:hover:border-cyan-400 transition-all duration-300"
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.6, delay: index * 0.1 }}
                   >
+                    {/* Neon border effect */}
+                    <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-cyan-400/40 via-blue-500/40 to-purple-500/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="relative z-10">
                     <h4 className="font-semibold text-gray-900 dark:text-white mb-3">{category}</h4>
                     <div className="flex flex-wrap gap-2">
                       {skillList.map((skill, i) => (
                         <Pill key={i} text={skill} color={index % 2 === 0 ? "purple" : "orange"} />
                       ))}
+                    </div>
                     </div>
                   </motion.div>
                 ))}
@@ -303,11 +315,14 @@ const ResumePage = () => {
                 {education.map((edu, index) => (
                   <motion.div
                     key={index}
-                    className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-lg border border-gray-200 dark:border-gray-700"
+                    className="bg-white dark:bg-gray-800 backdrop-blur-xl rounded-xl p-4 shadow-2xl border-2 border-gray-300 dark:border-cyan-600 relative overflow-hidden group hover:border-cyan-500 dark:hover:border-cyan-400 transition-all duration-300"
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.6, delay: index * 0.2 }}
                   >
+                    {/* Neon border effect */}
+                    <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-cyan-400/40 via-blue-500/40 to-purple-500/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="relative z-10">
                     <h4 className="font-semibold text-gray-900 dark:text-white">{edu.degree}</h4>
                     <p className="text-blue-600 dark:text-blue-400 font-medium">{edu.institution}</p>
                     <p className="text-sm text-gray-600 dark:text-gray-300">{edu.period}</p>
@@ -315,6 +330,7 @@ const ResumePage = () => {
                       {edu.achievements.map((achievement, i) => (
                         <Pill key={i} text={achievement} color="pink" />
                       ))}
+                    </div>
                     </div>
                   </motion.div>
                 ))}
